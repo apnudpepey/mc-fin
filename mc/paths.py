@@ -61,3 +61,33 @@ def brownian_bridge(T, m, n, rng):
         h = half                          # next round: gaps are half as big
 
     return W[:, 1:]                       # drop the W(0) = 0 column
+
+from mc.rng import correlated_normals
+
+def correlated_gbm_terminal(S0, r, sigma, T, rho, n, rng):
+    """Two stocks at time T under GBM, with correlated luck 
+
+    Returns:
+        S1, S2: arrays of n terminal prices each.
+    """
+    X1, X2 = correlated_normals(rho, n, rng)         # correlated normals with correlation rho
+    drift = (r - 0.5 * sigma**2) * T
+    S1 = S0 * np.exp(drift + sigma * np.sqrt(T) * X1)  # S0 * exp(drift + sigma * sqrt(T) * X1)
+    S2 = S0 * np.exp(drift + sigma * np.sqrt(T) * X2)  # S0 * exp(drift + sigma * sqrt(T) * X2)
+    return S1, S2
+
+def merton_terminal(S0, r, sigma, T, lam, mu_J, sigma_J, n, rng):
+    """Stock price at T under Merton's jump-diffusion
+
+    Jumps arrive at rate lam per year; each multiplies the price by exp(J), J ~ N(mu_J, sigma_J^2).
+
+    Returns:
+        Array of n terminal prices.
+    """
+    kappa = np.exp(mu_J + 0.5 * sigma_J**2) - 1       # average % change from one jump
+    Z = rng.standard_normal(n)                         # the usual GBM luck
+    N = rng.poisson(lam * T, n)                        # number of jumps on each path
+    Z_jump = rng.standard_normal(n)                    # luck for the jump sizes
+    log_jumps = N * mu_J + np.sqrt(N) * sigma_J * Z_jump
+    drift = (r - 0.5 * sigma**2 - lam * kappa) * T
+    return S0 * np.exp(drift + sigma * np.sqrt(T) * Z + log_jumps)

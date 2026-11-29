@@ -53,3 +53,7 @@ def down_and_out_call_payoff(paths, K, B):
     alive = paths.min(axis=1) > B           # True if the path never touched B
     S_T = paths[:, -1]
     return alive * call_payoff(S_T, K)        # dead paths become 0
+
+def basket_call_payoff(S1, S2, K, w1=0.5, w2=0.5):
+    basket = w1 * S1 + w2 * S2          # the basket's value (no max here)
+    return call_payoff(basket, K)       # max(basket - K, 0), done inside call_payoff
