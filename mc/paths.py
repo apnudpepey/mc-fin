@@ -34,3 +34,30 @@ def gbm_paths(S0, r, sigma, T, m, n, rng):
     steps = (r - 0.5 * sigma**2) * dt + sigma * np.sqrt(dt) * Z
     log_paths = np.cumsum(steps, axis=1)     # running total across each row
     return S0 * np.exp(log_paths)            # S0 * exp(...)
+
+def brownian_bridge(T, m, n, rng):
+    """Brownian motion at m equally spaced dates, built by the Brownian bridge 
+
+    m must be a power of 2. Returns an array of shape (n, m): W(t_1), ..., W(t_m).
+    """
+    dt = T / m
+    Z = rng.standard_normal((n, m))       # m normals per path
+    W = np.zeros((n, m + 1))              # column 0 is W(0) = 0, column m is W(T)
+
+    W[:, m] = np.sqrt(T) * Z[:, 0]        # step 1: the end point, from the FIRST normal
+    k = 1                                 # which normal to use next
+
+    h = m                                 # current gap, in number of steps
+    while h > 1:
+        half = h // 2
+        for left in range(0, m, h):       # every pair of known points, gap h apart
+            right = left + h
+            mid = left + half
+            gap = h * dt                  # time between the two known points
+            mean = (W[:, left] + W[:, right]) / 2  # average of W at left and right
+            wiggle = np.sqrt(gap / 4)      # sqrt(gap / 4)
+            W[:, mid] = mean + wiggle * Z[:, k]
+            k += 1
+        h = half                          # next round: gaps are half as big
+
+    return W[:, 1:]                       # drop the W(0) = 0 column

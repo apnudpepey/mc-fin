@@ -39,7 +39,7 @@ How do we turn them into the distributions a model needs?
 ## Random horizon: does anything change?
 Yes: the horizon is sampled by inverse transform (exponential). Each path = stock path + deadline.
 
-## Interview questions
+## Questions
 1. "How does a computer generate random numbers?" → seed + deterministic recipe; period, patterns.
 2. "How would you simulate an exponential from a uniform?" → $-\ln(1-U)/\lambda$, and why.
 3. "Explain Box–Muller." → round cloud, distance from exponential, uniform angle.

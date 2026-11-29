@@ -7,3 +7,4 @@ All prices use S0 = 100, K = 100, r = 5%, σ = 20%, T = 1 unless stated.
 | Plain MC | European call | 100,000 | 10.383 | 0.047 | BS 10.451 (inside 95% CI) | 1 | |
 | Plain MC | Asian call, 12 monthly dates | 100,000 | 6.198 | 0.027 | No closed form; m = 1 matches BS | 1 | |
 | Plain MC | Lookback, m = 4 / 12 / 52 / 252 | 100,000 | 8.84 / 10.86 / 12.56 / 13.52 | 0.03 | Continuous 14.29; bias −5.46 → −0.77 (≈ 1/√m) | 1 | |
+| Plain MC | Down-and-out call, B = 90, m = 4 / 12 / 52 / 252 | 200,000 | 9.96 / 9.55 / 9.17 / 8.94 | 0.033 | Continuous 8.665; bias +1.30 → +0.27 | 1 | |

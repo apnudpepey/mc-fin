@@ -38,3 +38,18 @@ def lookback_payoff(paths, S0):
     path_max = np.maximum(paths.max(axis=1), S0)   # highest price on each path, at least S0
     S_T = paths[:, -1]
     return path_max - S_T
+
+def down_and_out_call_payoff(paths, K, B):
+    """Down-and-out call: a normal call, but worth 0 if the path ever hits the barrier B.
+
+    Args:
+        paths: array (n, m) of simulated prices.
+        K: strike.
+        B: barrier (below the starting price).
+
+    Returns:
+        Array of n payoffs.
+    """
+    alive = paths.min(axis=1) > B           # True if the path never touched B
+    S_T = paths[:, -1]
+    return alive * call_payoff(S_T, K)        # dead paths become 0
