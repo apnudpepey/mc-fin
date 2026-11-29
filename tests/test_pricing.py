@@ -38,3 +38,14 @@ def test_basket_with_rho_one_matches_black_scholes():
     exact = bs_call(S0, K, r, sigma, T)
 
     assert abs(result["mean"] - exact) < 3 * result["se"]
+
+from mc.analytic import geometric_asian_call
+from mc.payoffs import geometric_asian_call_payoff
+
+def test_geometric_asian_formula_matches_simulation():
+    S0, K, r, sigma, T, m = 100, 100, 0.05, 0.2, 1, 12
+    rng = np.random.default_rng(1)
+    paths = gbm_paths(S0, r, sigma, T, m, 200_000, rng)
+    result = mc_estimate(np.exp(-r * T) * geometric_asian_call_payoff(paths, K))
+    exact = geometric_asian_call(S0, K, r, sigma, T, m)
+    assert abs(result["mean"] - exact) < 3 * result["se"]

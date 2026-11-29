@@ -57,3 +57,8 @@ def down_and_out_call_payoff(paths, K, B):
 def basket_call_payoff(S1, S2, K, w1=0.5, w2=0.5):
     basket = w1 * S1 + w2 * S2          # the basket's value (no max here)
     return call_payoff(basket, K)       # max(basket - K, 0), done inside call_payoff
+
+def geometric_asian_call_payoff(paths, K):
+    """Call on the geometric average of each path: max((S1*...*Sm)^(1/m) - K, 0)."""
+    G = np.exp(np.log(paths).mean(axis=1))    
+    return call_payoff(G, K)
