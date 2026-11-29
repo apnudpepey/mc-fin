@@ -12,3 +12,6 @@ All prices use S0 = 100, K = 100, r = 5%, σ = 20%, T = 1 unless stated.
 | Plain MC | European call, Merton jumps (λ = 0.5, μJ = −0.1, σJ = 0.15) | 1,000,000 | ≈ 11.66 | 0.017 | Merton formula 11.66 (BS without jumps 10.45) | 1 | |
 | Control variate (S_T) | European call | 100,000 | ≈ 10.45 | 0.018 | BS 10.451 | ≈ 6.9 | |
 | Control variate (geometric Asian) | Asian call, 12 monthly | 100,000 | ≈ 6.156 | 0.0008 | geometric exact 5.940 used as control | ≈ 1,300 | |
+| Antithetic | European call | 50,000 pairs (100,000 payoffs) | ≈ 10.47 | 0.033 | BS 10.451 | ≈ 2 | |
+| Stratified (1,000 strata × 100 batches) | European call | 100,000 | ≈ 10.450 | 0.0009 | BS 10.451 | ≈ 2,600 | |
+| Importance sampling (μ ≈ 1.88) | European call, K = 150 | 100,000 | ≈ 0.360 | 0.0013 | BS 0.3596 | ≈ 50 | |
